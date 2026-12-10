@@ -58,6 +58,14 @@ public class MoiveController {
     }
 
 
+    @PatchMapping("/{id}")
+    public ResponseEntity<ApiResponse<EntityRes>> patch (@RequestBody EntityRes entityRes, @PathVariable Long id){
+        EntityRes patach = movieService.patch(entityRes, id);
+        return ResponseEntity.status(HttpStatus.OK)
+                    .body(ApiResponse.success("patch method creat successfully!", patach));
+    }
+
+
 
 
     @DeleteMapping("/{id}")
